@@ -26,11 +26,11 @@ export function Stats() {
       document.removeEventListener('visibilitychange', onVisible)
     }
   }, [])
-  // mientras llega la cifra global (o si no se puede obtener) se muestra un guion
-  const items = pages.about.stats.map((s) => (s.live ? { ...s, value: total === null ? '–' : String(total) } : s))
+  // la cifra global solo aparece cuando el servidor la entrega. sin ella quedan las otras tres
+  const items = pages.about.stats.flatMap((s) => (s.live ? (total === null ? [] : [{ ...s, value: String(total) }]) : [s]))
 
   return (
-    <dl ref={ref} className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+    <dl ref={ref} className={`grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${items.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
       {items.map((s) => {
         const n = Number(s.value)
         const numeric = Number.isFinite(n)
