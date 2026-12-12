@@ -17,7 +17,7 @@ const phone: MediaInfo = {
 }
 
 describe('qué hacer con cada video', () => {
-  it('convierte el HEVC del celular con el motor rápido y copia el audio', () => {
+  it('convierte un HEVC común con el motor rápido y copia el audio', () => {
     const plan = makePlan(phone, 'same')
     expect(plan.action).toBe('transcode')
     expect(plan.engine).toBe('fast')

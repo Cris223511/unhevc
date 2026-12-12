@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Check, CircleAlert, Download, FileVideo, FolderOpen, Gauge, HardDrive, Loader2, Square, Timer, X } from 'lucide-react'
-import { cancelConversion, chooseFolder, downloadAll, startConversion } from '../lib/runner'
+import { Check, CircleAlert, Download, FileVideo, FolderOpen, Loader2, Square, X } from 'lucide-react'
+import { cancelConversion, chooseFolder, downloadAll, downloadEach, startConversion } from '../lib/runner'
 import { canPickFolder } from '../lib/output'
 import { codecLabel } from '../lib/media/plan'
 import { formatBytes, formatSpan } from '../lib/format'
@@ -9,22 +9,23 @@ import { useWorkspace } from '../store/workspace'
 import { useLocale, useT } from '../i18n'
 
 /**
- * la tarjeta principal del área de trabajo. antes de empezar muestra el destino y el botón de convertir,
- * durante la tanda es el cargador con el video en curso, la velocidad y el tiempo restante, y al final
- * deja un resumen con lo que se hizo.
+ * la tarjeta principal del área de trabajo. antes de empezar muestra cuántos videos se van a convertir y el
+ * botón para hacerlo, durante la tanda es el cargador con el video en curso, y al final deja el resumen con
+ * los botones de descarga.
  */
-export function RunCard({ pending, compatibleOnly }: { pending: number; compatibleOnly: boolean }) {
+export function RunCard({ pending, pendingBytes, compatibleOnly }: { pending: number; pendingBytes: number; compatibleOnly: boolean }) {
   const run = useWorkspace((s) => s.run)
   const running = useWorkspace((s) => s.running)
   if (running && run) return <Loader />
   if (run?.finishedAt) return <Summary />
-  return <Ready pending={pending} compatibleOnly={compatibleOnly} />
+  return <Ready pending={pending} pendingBytes={pendingBytes} compatibleOnly={compatibleOnly} />
 }
 
 /* ---------- antes de empezar ---------- */
 
-function Ready({ pending, compatibleOnly }: { pending: number; compatibleOnly: boolean }) {
+function Ready({ pending, pendingBytes, compatibleOnly }: { pending: number; pendingBytes: number; compatibleOnly: boolean }) {
   const t = useT()
+  const locale = useLocale()
   const save = useSettings((s) => s.settings.save)
   const dest = useWorkspace((s) => s.dest)
   const destName = useWorkspace((s) => s.destName)
@@ -32,31 +33,35 @@ function Ready({ pending, compatibleOnly }: { pending: number; compatibleOnly: b
 
   if (compatibleOnly)
     return (
-      <div className="rise flex items-center gap-3 rounded-3xl border border-good/30 bg-good-soft px-5 py-4 text-sm font-medium text-good">
+      <div className="rise flex items-center gap-3 rounded-2xl border border-good/25 bg-good-soft px-5 py-4 text-[0.95rem] font-medium text-good">
         <Check size={18} className="shrink-0" /> {t('work.onlyCompatible')}
       </div>
     )
 
   return (
-    <div className="rise flex flex-col gap-4 rounded-3xl border border-line bg-surface p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex min-w-0 items-center gap-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
-          {toFolder ? <FolderOpen size={20} /> : <Download size={20} />}
-        </span>
-        <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-muted">{t('work.folder')}</p>
-          <p className="truncate font-semibold">
-            {toFolder ? (dest?.kind === 'folder' ? destName : t('work.folderNone')) : t('work.browser')}
+    <div className="rise flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <p className="text-lg font-semibold">{pending ? t('work.readyTitle', { count: pending, n: pending.toLocaleString(locale) }) : t('work.nothing')}</p>
+        {pending > 0 && (
+          <p className="mt-0.5 text-sm text-muted">
+            {toFolder ? (
+              <>
+                {dest?.kind === 'folder' ? t('work.toFolder', { name: destName }) : t('work.folderAsk')}
+                {dest?.kind === 'folder' && (
+                  <button className="ml-2 font-semibold text-brand hover:underline" onClick={() => void chooseFolder()}>
+                    {t('work.changeFolder')}
+                  </button>
+                )}
+              </>
+            ) : (
+              t('work.readyText', { size: formatBytes(pendingBytes, locale) })
+            )}
           </p>
-        </div>
-        {toFolder && dest?.kind === 'folder' && (
-          <button className="ml-1 shrink-0 text-sm font-semibold text-brand hover:underline" onClick={() => void chooseFolder()}>
-            {t('work.changeFolder')}
-          </button>
         )}
       </div>
-      <button className="btn-primary h-12 shrink-0 px-6" disabled={!pending} onClick={() => void startConversion()}>
-        {pending ? t('work.convert', { count: pending }) : t('work.nothing')}
+      <button className="btn-primary h-12 shrink-0 px-6 text-[0.95rem]" disabled={!pending} onClick={() => void startConversion()}>
+        {toFolder && <FolderOpen size={17} />}
+        {pending ? t('work.convert', { count: pending }) : t('work.convertNone')}
       </button>
     </div>
   )
@@ -80,20 +85,19 @@ function Loader() {
   const position = Math.min(run.total, run.done + run.failed + 1)
 
   return (
-    <div className="rise relative overflow-hidden rounded-3xl border border-brand/30 bg-surface shadow-lift">
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 120% at 0% 0%, color-mix(in oklab, var(--brand) 12%, transparent), transparent 70%)' }} />
-      <div className="relative grid gap-5 p-5 sm:grid-cols-[auto_1fr] sm:p-6">
-        <div className="scan relative aspect-video w-full overflow-hidden rounded-2xl bg-sunken sm:w-56">
+    <div className="rise overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="grid gap-5 p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-6">
+        <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-sunken sm:w-52">
           {current?.thumb ? (
             <img key={current.id} src={current.thumb} alt="" className="fade-in h-full w-full object-cover" />
           ) : (
             <span className="grid h-full w-full place-items-center text-muted/50">
-              <FileVideo size={30} />
+              <FileVideo size={28} />
             </span>
           )}
           {current?.info && (
-            <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 font-mono text-[0.68rem] text-white backdrop-blur">
-              {codecLabel(current.info.videoCodec)} <span aria-hidden>→</span> H.264
+            <span className="absolute bottom-2 left-2 rounded-md bg-black/60 px-1.5 py-0.5 font-mono text-[0.68rem] text-white">
+              {codecLabel(current.info.videoCodec)} → H.264
             </span>
           )}
         </div>
@@ -101,48 +105,35 @@ function Loader() {
         <div className="min-w-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-brand">
-                <span className="relative grid h-2 w-2 place-items-center">
-                  <span className="pulse-ring absolute h-2 w-2 rounded-full bg-brand" />
-                  <span className="h-2 w-2 rounded-full bg-brand" />
-                </span>
-                {t('loader.converting')} · {t('loader.progress', { done: position, total: run.total })}
+              <p className="flex items-center gap-2 text-sm font-medium text-muted">
+                <Loader2 size={15} className="spin text-brand" />
+                {t('loader.progress', { done: position, total: run.total })}
               </p>
-              <p className="mt-1 truncate font-display text-xl font-bold" title={current?.file.name}>
+              <p className="mt-1 truncate text-xl font-semibold" title={current?.file.name}>
                 {current?.file.name ?? '…'}
               </p>
-              {current?.plan && (
-                <p className="text-xs text-muted">{(current.engine ?? current.plan.engine) === 'fast' ? t('loader.engineFast') : t('loader.engineFfmpeg')}</p>
-              )}
             </div>
             <button className="btn-ghost h-10 shrink-0 px-3.5" onClick={cancelConversion}>
-              <Square size={13} fill="currentColor" /> {t('work.cancel')}
+              <Square size={12} fill="currentColor" /> {t('work.cancel')}
             </button>
           </div>
 
-          {/* barra del video en curso, fina, y debajo la de toda la tanda */}
-          <div className="mt-4">
-            <div className="mb-1 flex justify-between font-mono text-xs text-muted">
-              <span>{current ? `${Math.floor(current.progress * 100)}%` : ''}</span>
-              <span className="text-ink">{Math.floor(overall * 100)}%</span>
+          {/* barra de toda la tanda, con el porcentaje del video en curso debajo */}
+          <div className="mt-5">
+            <div className="mb-1.5 flex items-baseline justify-between">
+              <span className="text-sm text-muted">{t('loader.overall')}</span>
+              <span className="text-2xl font-semibold tabular-nums">{Math.floor(overall * 100)}%</span>
             </div>
-            <div className="h-1 overflow-hidden rounded-full bg-line">
-              <div className="h-full rounded-full bg-brand/60 transition-[width] duration-200" style={{ width: `${(current?.progress ?? 0) * 100}%` }} />
+            <div className="h-2 overflow-hidden rounded-full bg-sunken">
+              <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${Math.max(1, overall * 100)}%` }} />
             </div>
-            <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-line">
-              <div
-                className="relative h-full rounded-full transition-[width] duration-300"
-                style={{ width: `${Math.max(1.5, overall * 100)}%`, backgroundImage: 'linear-gradient(90deg, #19b47a, #2ed49a 60%, #9fe86a)' }}
-              >
-                <div className="sheen absolute inset-0 rounded-full" />
-              </div>
-            </div>
+            <p className="mt-1.5 text-xs text-muted tabular-nums">{t('loader.currentFile', { pct: current ? Math.floor(current.progress * 100) : 0 })}</p>
           </div>
 
-          <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
-            <Stat icon={<Gauge size={15} />} label={t('loader.speed')} value={speed ? t('loader.speedValue', { x: speed.toLocaleString(locale, { maximumFractionDigits: 1 }) }) : t('loader.calculating')} />
-            <Stat icon={<Timer size={15} />} label={t('loader.remaining')} value={remaining !== null ? formatSpan(remaining, locale) : t('loader.calculating')} />
-            <Stat icon={<HardDrive size={15} />} label={t('loader.written')} value={formatBytes(run.written, locale)} />
+          <dl className="mt-4 grid grid-cols-3 divide-x divide-line border-t border-line pt-3 text-sm">
+            <Stat label={t('loader.speed')} value={speed ? t('loader.speedValue', { x: speed.toLocaleString(locale, { maximumFractionDigits: 1 }) }) : t('loader.calculating')} />
+            <Stat label={t('loader.remaining')} value={remaining !== null ? formatSpan(remaining, locale) : t('loader.calculating')} />
+            <Stat label={t('loader.written')} value={formatBytes(run.written, locale)} />
           </dl>
         </div>
       </div>
@@ -150,14 +141,11 @@ function Loader() {
   )
 }
 
-function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 rounded-2xl bg-sunken px-3 py-2.5">
-      <dt className="flex items-center gap-1.5 text-xs text-muted">
-        {icon}
-        <span className="truncate">{label}</span>
-      </dt>
-      <dd className="mt-0.5 truncate font-semibold">{value}</dd>
+    <div className="min-w-0 px-3 first:pl-0">
+      <dt className="truncate text-xs text-muted">{label}</dt>
+      <dd className="mt-0.5 truncate font-semibold tabular-nums">{value}</dd>
     </div>
   )
 }
@@ -183,6 +171,7 @@ function Summary() {
   const setRun = useWorkspace((s) => s.setRun)
   const doneCount = useWorkspace((s) => s.items.filter((i) => i.status === 'done').length)
   const [zip, setZip] = useState<number | null>(null)
+  const [each, setEach] = useState(false)
 
   const time = formatSpan(((run.finishedAt ?? run.startedAt) - run.startedAt) / 1000, locale)
   const canceled = run.done + run.failed < run.total
@@ -196,33 +185,46 @@ function Summary() {
       setZip(null)
     }
   }
+  const oneByOne = async () => {
+    setEach(true)
+    try {
+      await downloadEach()
+    } finally {
+      setEach(false)
+    }
+  }
 
   return (
-    <div className="rise rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-6">
+    <div className="rise rounded-2xl border border-line bg-surface p-5 sm:p-6">
       <div className="flex items-start gap-4">
-        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${run.done ? 'bg-good-soft text-good' : 'bg-sunken text-muted'}`}>
+        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${run.done ? 'bg-good-soft text-good' : 'bg-sunken text-muted'}`}>
           {run.done ? <Check size={22} /> : <X size={22} />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-xl font-bold">{canceled ? t('loader.canceled') : t('loader.finished')}</p>
+          <p className="text-xl font-semibold">{canceled ? t('loader.canceled') : t('loader.finished')}</p>
           {run.done > 0 && <p className="mt-0.5 text-muted">{t('loader.summary', { count: run.done, time })}</p>}
           {run.failed > 0 && (
             <p className="mt-1 flex items-center gap-1.5 text-sm text-bad">
               <CircleAlert size={15} /> {t('loader.failedSummary', { count: run.failed })}
             </p>
           )}
-          {run.done > 0 && <p className="mt-1 text-sm text-muted">{dest?.kind === 'folder' ? t('loader.savedFolder', { name: destName }) : t('loader.savedBrowser')}</p>}
+          {run.done > 0 && dest?.kind === 'folder' && <p className="mt-1 text-sm text-muted">{t('loader.savedFolder', { name: destName })}</p>}
         </div>
-        <button className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-muted hover:bg-sunken" onClick={() => setRun(null)} aria-label={t('loader.dismiss')} data-tip={t('loader.dismiss')}>
+        <button className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-sunken" onClick={() => setRun(null)} aria-label={t('loader.dismiss')} data-tip={t('loader.dismiss')}>
           <X size={18} />
         </button>
       </div>
       {downloadable && (
         <div className="mt-5 flex flex-wrap gap-3 sm:pl-15">
-          <button className="btn-primary h-11 px-5" disabled={zip !== null} onClick={() => void all()}>
+          <button className="btn-primary h-12 px-6 text-[0.95rem]" disabled={zip !== null || each} onClick={() => void all()}>
             {zip !== null ? <Loader2 size={17} className="spin" /> : <Download size={17} />}
             {zip !== null ? t('work.zipping', { pct: `${Math.round(zip * 100)}%` }) : doneCount > 1 ? t('work.downloadAll') : t('work.downloadOne')}
           </button>
+          {doneCount > 1 && (
+            <button className="btn-ghost h-12 px-5" disabled={zip !== null || each} onClick={() => void oneByOne()}>
+              {each ? <Loader2 size={16} className="spin" /> : <Download size={16} />} {t('work.downloadEach')}
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -6,13 +6,16 @@ import { canPickFolder } from '../lib/output'
 
 export interface Settings {
   quality: QualityLevel
-  /** guardar en una carpeta elegida del equipo o descargar desde el navegador */
+  /**
+   * por defecto cada video queda listo para descargarse a la carpeta de descargas del navegador. guardar
+   * directo en una carpeta elegida es opcional y sirve para lotes de muchos gigas.
+   */
   save: 'folder' | 'download'
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   quality: 'same',
-  save: canPickFolder ? 'folder' : 'download',
+  save: 'download',
 }
 
 interface SettingsState {
@@ -56,6 +59,12 @@ export const useSettings = create<SettingsState>()(
     {
       name: 'unhevc-settings',
       storage: createJSONStorage(() => gatedStorage),
+      // en la versión 1 el destino por defecto era una carpeta. al pasar a la 2 todos vuelven a la descarga normal
+      version: 2,
+      migrate: (saved) => {
+        const s = (saved ?? {}) as Partial<SettingsState>
+        return { ...s, settings: { ...DEFAULT_SETTINGS, ...(s.settings ?? {}), save: 'download' } } as SettingsState
+      },
       // si en este navegador no se puede elegir carpeta, lo guardado en otro no aplica
       merge: (saved, current) => {
         const s = { ...current.settings, ...((saved as Partial<SettingsState>)?.settings ?? {}) }

@@ -70,7 +70,7 @@ export function PreviewModal({ id, onClose }: { id: string | null; onClose: () =
     >
       <div className={`veil absolute inset-0 ${open ? 'on' : ''}`} onClick={onClose} />
       {item && (
-        <div role="dialog" aria-label={t('preview.title')} className="rise relative w-full max-w-4xl overflow-hidden rounded-3xl border border-line bg-surface shadow-lift">
+        <div role="dialog" aria-label={t('preview.title')} className="rise relative w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-surface shadow-lift">
           <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
             <p className="min-w-0 truncate font-semibold">{item.out?.name ?? item.file.name}</p>
             <button className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-muted hover:bg-sunken" onClick={onClose} aria-label={t('preview.close')}>
@@ -111,7 +111,7 @@ export function PreviewModal({ id, onClose }: { id: string | null; onClose: () =
                   key={s}
                   onClick={() => show(s)}
                   aria-pressed={side === s}
-                  className={`rounded-lg px-3.5 py-1.5 transition-colors ${side === s ? 'bg-raised text-brand shadow-sm' : 'text-muted hover:text-ink'}`}
+                  className={`rounded-lg px-3.5 py-1.5 transition-colors ${side === s ? 'bg-raised text-ink shadow-sm' : 'text-muted hover:text-ink'}`}
                 >
                   {t(`preview.${s}`)}
                 </button>

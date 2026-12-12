@@ -4,6 +4,16 @@ Este documento recoge los cambios importantes de Unhevc, de la versión más rec
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es/) y el versionado es [semántico](https://semver.org/lang/es/). El primer número marca los cambios mayores, el segundo las funciones nuevas y el tercero las correcciones.
 
+## 1.1.0 (2026-12-12)
+
+- **Convertir y descargar, sin elegir carpeta.** Al pulsar Convertir los videos se procesan de inmediato. Al terminar, cada fila tiene su botón Descargar y el resumen ofrece descargar todo en un .zip o uno por uno. Los archivos llegan a la carpeta de descargas del navegador. Guardar directamente en una carpeta del equipo pasa a ser una opción de los ajustes, desactivada por defecto.
+- **Diseño nuevo.** Tema claro por defecto, tipografía Instrument Sans, colores planos y esquinas moderadas. Se retiraron los brillos de fondo, la trama de puntos, los degradados de los botones y las palabras resaltadas en los títulos.
+- **Portada.** La zona para añadir videos ocupa el centro de la página. Debajo se explica el aviso de Windows y de dónde vienen los videos en HEVC, que no son solo los de celulares, sino también los de cámaras, drones, cámaras de seguridad y grabaciones de pantalla.
+- **Textos revisados** en español y en inglés, con una redacción formal y sin referirse solo a los celulares.
+- **Textos legales ampliados.** La política de privacidad, los términos y la política de cookies tienen ahora una introducción, un resumen y secciones numeradas con un índice lateral.
+- **Página Cómo funciona.** Los formatos se muestran en una tabla con su origen habitual y lo que hace Unhevc con cada uno.
+- **Imagen para redes sociales y capturas** actualizadas al diseño nuevo, con fragmentos de películas abiertas de la Blender Foundation.
+
 ## 1.0.0 (2026-12-12)
 
 Primera versión publicada.

@@ -21,13 +21,13 @@ export function ConsentPanel() {
   ]
 
   return (
-    <div className="rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-7">
+    <div className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
       <div className="flex items-start gap-4">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
           <Cookie size={22} />
         </span>
         <div>
-          <h2 className="font-display text-xl font-bold">{cookies.panelTitle}</h2>
+          <h2 className="text-xl font-semibold">{cookies.panelTitle}</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted">{state.decided ? cookies.decided : cookies.undecided}</p>
         </div>
       </div>
@@ -56,7 +56,7 @@ export function ConsentPanel() {
           {cookies.acceptAll}
         </button>
         <button
-          className="inline-flex h-11 items-center rounded-2xl border border-line px-5 font-semibold transition-colors hover:bg-sunken"
+          className="inline-flex h-11 items-center rounded-xl border border-line px-5 font-semibold transition-colors hover:bg-sunken"
           onClick={() => (state.rejectAll(), setSaved(true))}
         >
           {cookies.rejectAll}

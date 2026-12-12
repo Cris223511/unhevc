@@ -37,6 +37,7 @@ export function Workspace({ openFiles, openFolder }: { openFiles: () => void; op
     return c
   }, [items])
   const pending = counts.ready + counts.canceled
+  const pendingBytes = useMemo(() => items.reduce((n, i) => (i.status === 'ready' || i.status === 'canceled' ? n + i.file.size : n), 0), [items])
   const compatibleOnly = counts.compatible === items.length && items.length > 0
 
   const shown = useMemo(() => (filter === 'all' ? items : items.filter((i) => MATCH[filter](i.status))), [items, filter])
@@ -52,17 +53,27 @@ export function Workspace({ openFiles, openFolder }: { openFiles: () => void; op
   const closePreview = useCallback(() => setPreview(null), [])
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
       <div className="rise flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl font-extrabold">{t('work.videos', { count: items.length })}</h1>
-          <div className="mt-2 flex flex-wrap gap-2 text-xs">
-            {counts.probing > 0 && <span className="chip bg-sunken text-muted">{t('work.reading', { count: counts.probing, n: counts.probing.toLocaleString(locale) })}</span>}
-            {pending > 0 && <span className="chip bg-brand-soft text-brand">{t('work.toConvert', { count: pending, n: pending.toLocaleString(locale) })}</span>}
-            {counts.compatible > 0 && <span className="chip bg-good-soft text-good">{t('work.compatible', { count: counts.compatible, n: counts.compatible.toLocaleString(locale) })}</span>}
-            {counts.done > 0 && <span className="chip bg-good-soft text-good">{t('work.converted', { count: counts.done, n: counts.done.toLocaleString(locale) })}</span>}
-            {counts.error > 0 && <span className="chip bg-bad-soft text-bad">{t('work.failed', { count: counts.error, n: counts.error.toLocaleString(locale) })}</span>}
-          </div>
+        <div className="min-w-0">
+          <h1 className="text-3xl font-semibold">{t('work.videos', { count: items.length, n: items.length.toLocaleString(locale) })}</h1>
+          {/* resumen en una línea, separado por puntos medios */}
+          <p className="mt-1.5 flex flex-wrap gap-x-2 text-sm text-muted">
+            {[
+              counts.probing > 0 && t('work.reading', { count: counts.probing, n: counts.probing.toLocaleString(locale) }),
+              pending > 0 && t('work.toConvert', { count: pending, n: pending.toLocaleString(locale) }),
+              counts.compatible > 0 && t('work.compatible', { count: counts.compatible, n: counts.compatible.toLocaleString(locale) }),
+              counts.done > 0 && t('work.converted', { count: counts.done, n: counts.done.toLocaleString(locale) }),
+              counts.error > 0 && t('work.failed', { count: counts.error, n: counts.error.toLocaleString(locale) }),
+            ]
+              .filter(Boolean)
+              .map((text, i) => (
+                <span key={i} className="whitespace-nowrap">
+                  {i > 0 && <span className="mr-2 text-muted/50">·</span>}
+                  {text}
+                </span>
+              ))}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button className="btn-ghost h-10" onClick={openFiles} aria-label={t('work.addFiles')}>
@@ -81,12 +92,12 @@ export function Workspace({ openFiles, openFolder }: { openFiles: () => void; op
       </div>
 
       <div className="mt-6">
-        <RunCard pending={pending} compatibleOnly={compatibleOnly} />
+        <RunCard pending={pending} pendingBytes={pendingBytes} compatibleOnly={compatibleOnly} />
       </div>
 
       <SkippedPanel />
 
-      <div className="mt-6 flex flex-wrap gap-1.5" role="tablist">
+      <div className="soft-scroll mt-8 flex gap-5 overflow-x-auto border-b border-line" role="tablist">
         {filters.map(({ key, n }) =>
           key !== 'all' && !n ? null : (
             <button
@@ -94,9 +105,9 @@ export function Workspace({ openFiles, openFolder }: { openFiles: () => void; op
               role="tab"
               aria-selected={filter === key}
               onClick={() => setFilter(key)}
-              className={`rounded-xl px-3.5 py-1.5 text-sm font-semibold transition-colors ${filter === key ? 'bg-brand-soft text-brand' : 'text-muted hover:bg-sunken hover:text-ink'}`}
+              className={`-mb-px shrink-0 whitespace-nowrap border-b-2 pb-2.5 text-sm font-semibold transition-colors ${filter === key ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}
             >
-              {t(`work.filter${key[0].toUpperCase()}${key.slice(1)}`)} <span className="ml-1 font-mono text-xs opacity-70">{n.toLocaleString(locale)}</span>
+              {t(`work.filter${key[0].toUpperCase()}${key.slice(1)}`)} <span className="ml-1 font-normal text-muted tabular-nums">{n.toLocaleString(locale)}</span>
             </button>
           ),
         )}
@@ -127,17 +138,17 @@ function List({ items, running, downloadable, onPlay, empty }: { items: Item[]; 
     getItemKey: (i) => items[i].id,
   })
 
-  if (!items.length) return <p className="mt-3 rounded-3xl border border-dashed border-line px-5 py-10 text-center text-muted">{empty}</p>
+  if (!items.length) return <p className="mt-4 rounded-2xl border border-line px-5 py-10 text-center text-muted">{empty}</p>
 
   return (
-    <div ref={parent} className="mt-3 overflow-hidden rounded-3xl [&>div>div:last-child]:border-b-0 border border-line bg-surface shadow-card">
+    <div ref={parent} className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="relative" style={{ height: virtual.getTotalSize() }}>
         {virtual.getVirtualItems().map((row) => (
           <div
             key={row.key}
             data-index={row.index}
             ref={virtual.measureElement}
-            className="absolute inset-x-0 top-0 border-b border-line"
+            className={`absolute inset-x-0 top-0 ${row.index ? 'border-t border-line' : ''}`}
             style={{ transform: `translateY(${row.start - virtual.options.scrollMargin}px)` }}
           >
             <VideoRow item={items[row.index]} running={running} downloadable={downloadable} onPlay={onPlay} />

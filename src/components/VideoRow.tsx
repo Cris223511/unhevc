@@ -31,8 +31,8 @@ export const VideoRow = memo(function VideoRow({ item, running, downloadable, on
   const notes = status === 'done' ? noteTexts(item, t) : []
 
   return (
-    <div className={`group flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-5 ${working ? 'bg-brand-soft/50' : ''}`}>
-      <div className={`relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg bg-sunken sm:w-28 ${working ? 'scan' : ''}`}>
+    <div className={`group flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-5 ${working ? 'bg-brand-soft/60' : ''}`}>
+      <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg bg-sunken sm:w-28">
         {thumb ? (
           <img src={thumb} alt="" className="fade-in h-full w-full object-cover" />
         ) : (
@@ -63,7 +63,7 @@ export const VideoRow = memo(function VideoRow({ item, running, downloadable, on
         </div>
       </div>
 
-      <div className="flex w-full items-center gap-3 sm:w-60 sm:shrink-0">
+      <div className="flex w-full items-center gap-3 sm:w-[23rem] sm:shrink-0">
         <div className="min-w-0 flex-1">
           {renderStatus()}
         </div>
@@ -79,9 +79,9 @@ export const VideoRow = memo(function VideoRow({ item, running, downloadable, on
             </IconButton>
           )}
           {status === 'done' && downloadable && (
-            <IconButton label={t('row.download')} onClick={() => void downloadItem(item)}>
-              <Download size={16} />
-            </IconButton>
+            <button className="btn-ghost ml-1 h-9 px-3" onClick={() => void downloadItem(item)}>
+              <Download size={15} /> {t('row.download')}
+            </button>
           )}
           {status === 'error' && info && !running && (
             <IconButton label={t('row.retry')} onClick={() => retry(id)}>
@@ -128,12 +128,10 @@ export const VideoRow = memo(function VideoRow({ item, running, downloadable, on
           <div>
             <div className="mb-1 flex justify-between text-xs font-semibold">
               <span className="text-brand">{t('status.working')}</span>
-              <span className="font-mono">{Math.floor(item.progress * 100)}%</span>
+              <span className="tabular-nums">{Math.floor(item.progress * 100)}%</span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-line">
-              <div className="relative h-full rounded-full bg-brand transition-[width] duration-200" style={{ width: `${Math.max(2, item.progress * 100)}%` }}>
-                <div className="sheen absolute inset-0 rounded-full" />
-              </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-sunken">
+              <div className="h-full rounded-full bg-brand transition-[width] duration-200" style={{ width: `${Math.max(2, item.progress * 100)}%` }} />
             </div>
           </div>
         )
@@ -144,7 +142,7 @@ export const VideoRow = memo(function VideoRow({ item, running, downloadable, on
               <Check size={15} /> {t('status.done')}
             </p>
             {item.out && (
-              <p className="text-xs text-muted">
+              <p className="whitespace-nowrap text-xs text-muted">
                 {formatBytes(item.out.size, locale)} · {t('row.took', { time: formatSpan(item.out.ms / 1000, locale) })}
               </p>
             )}

@@ -31,12 +31,12 @@ export function CookieBanner() {
       }`}
       style={{ visibility: show ? 'visible' : 'hidden', transitionProperty: 'transform, opacity, visibility', transitionDelay: show ? '0s' : '0s, 0s, 0.7s' }}
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 rounded-3xl border border-line bg-surface px-5 py-4 shadow-lift sm:flex-row sm:items-center sm:gap-6 sm:px-8 sm:py-5">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 rounded-2xl border border-line bg-surface px-5 py-4 shadow-lift sm:flex-row sm:items-center sm:gap-6 sm:px-8 sm:py-5">
         <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand sm:grid">
           <Cookie size={24} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-lg font-bold">{cookies.bannerTitle}</p>
+          <p className="text-lg font-semibold">{cookies.bannerTitle}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">{cookies.bannerText}</p>
           <Link to="/cookies" className="mt-1.5 inline-block text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand">
             {cookies.customize}
@@ -47,7 +47,7 @@ export function CookieBanner() {
             <Check size={16} /> {cookies.accept}
           </button>
           <button
-            className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border border-line px-5 font-semibold transition-colors hover:bg-sunken sm:flex-none"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-line px-5 font-semibold transition-colors hover:bg-sunken sm:flex-none"
             onClick={rejectAll}
           >
             <X size={16} /> {cookies.reject}

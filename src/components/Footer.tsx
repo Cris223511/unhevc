@@ -12,13 +12,13 @@ const DEST: string[][] = [
   ['https://react.dev', 'https://vite.dev', 'https://mediabunny.dev', 'https://github.com/ffmpegwasm/ffmpeg.wasm', 'https://developer.mozilla.org/docs/Web/API/WebCodecs_API'],
 ]
 
-const linkClass = 'group inline-flex whitespace-nowrap items-center gap-1.5 text-[0.92rem] text-muted transition-all duration-300 hover:translate-x-1 hover:text-brand'
+const linkClass = 'group inline-flex whitespace-nowrap items-center gap-1.5 text-[0.92rem] text-muted transition-colors hover:text-ink'
 
 export function Footer() {
   const { footer } = useDict()
 
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-line bg-sunken">
+    <footer className="relative overflow-hidden border-t border-line bg-sunken">
       <div className="relative mx-auto max-w-6xl px-4 pt-16 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[0.7fr_2.3fr]">
           <div>
@@ -29,7 +29,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             {footer.cols.map((col, ci) => (
               <div key={col.title}>
-                <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.1em] text-ink">{col.title}</h2>
+                <h2 className="mb-4 text-sm font-semibold text-ink">{col.title}</h2>
                 <ul className="space-y-3">
                   {col.links.map((label, li) => {
                     const to = DEST[ci][li]
@@ -62,7 +62,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               data-tip={footer.version}
-              className="chip bg-brand-soft text-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card"
+              className="chip border border-line bg-surface text-muted transition-colors hover:text-ink"
             >
               v{__APP_VERSION__}
             </a>

@@ -9,7 +9,7 @@ import { REPO_URL } from '../config/site'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-lg px-3 py-2 text-[0.95rem] font-medium transition-colors ${
-    isActive ? 'bg-brand-soft text-brand' : 'text-muted hover:text-ink'
+    isActive ? 'bg-sunken text-ink' : 'text-muted hover:text-ink'
   }`
 
 export function Header() {
@@ -36,7 +36,7 @@ export function Header() {
   )
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo />
 
@@ -44,7 +44,7 @@ export function Header() {
 
         <div className="flex items-center gap-1.5">
           <div
-            className="flex rounded-xl border border-line bg-sunken p-0.5 text-xs font-bold"
+            className="flex rounded-lg border border-line bg-sunken p-0.5 text-xs font-semibold"
             role="group"
             aria-label={t('nav.language')}
           >
@@ -53,8 +53,8 @@ export function Header() {
                 key={l}
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
-                className={`rounded-[10px] px-2.5 py-1.5 uppercase transition-colors ${
-                  lang === l ? 'bg-raised text-brand shadow-sm' : 'text-muted hover:text-ink'
+                className={`rounded-md px-2.5 py-1.5 uppercase transition-colors ${
+                  lang === l ? 'bg-raised text-ink shadow-sm' : 'text-muted hover:text-ink'
                 }`}
               >
                 {l}

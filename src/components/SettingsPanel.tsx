@@ -6,7 +6,7 @@ import type { QualityLevel } from '../lib/media/types'
 import { useDict, useT } from '../i18n'
 
 const LEVELS: QualityLevel[] = ['same', 'light', 'max']
-const SAVES: Settings['save'][] = ['folder', 'download']
+const SAVES: Settings['save'][] = ['download', 'folder']
 
 /** panel lateral con la calidad y el destino de los videos */
 export function SettingsPanel({ open, onClose, locked }: { open: boolean; onClose: () => void; locked: boolean }) {
@@ -38,7 +38,7 @@ export function SettingsPanel({ open, onClose, locked }: { open: boolean; onClos
         }`}
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 className="font-display text-2xl font-bold">{t('settings.title')}</h2>
+          <h2 className="text-2xl font-semibold">{t('settings.title')}</h2>
           <button className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-muted hover:bg-sunken" onClick={onClose} aria-label={t('settings.close')}>
             <X size={20} />
           </button>
@@ -83,7 +83,7 @@ export function SettingsPanel({ open, onClose, locked }: { open: boolean; onClos
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-7">
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-muted">{title}</h3>
+      <h3 className="mb-3 text-sm font-semibold">{title}</h3>
       {children}
     </section>
   )
@@ -95,7 +95,7 @@ function Option({ on, onClick, name, text, disabled }: { on: boolean; onClick: (
       onClick={onClick}
       aria-pressed={on}
       disabled={disabled}
-      className={`rounded-2xl border p-3.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`rounded-xl border p-3.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
         on ? 'border-brand bg-brand-soft' : 'border-line hover:bg-sunken'
       }`}
     >

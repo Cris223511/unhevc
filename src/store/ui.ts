@@ -8,9 +8,9 @@ function readTheme(): Theme {
     const t = localStorage.getItem('unhevc-theme')
     if (t === 'light' || t === 'dark') return t
   } catch {
-    /* sin almacenamiento se usa el tema oscuro */
+    /* sin almacenamiento se usa el tema claro */
   }
-  return 'dark'
+  return 'light'
 }
 
 function readLang(): Lang {

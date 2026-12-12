@@ -17,7 +17,7 @@ export function SkippedPanel() {
   if (!skipped.length) return null
 
   return (
-    <div className="rise mt-5 overflow-hidden rounded-3xl border border-line bg-surface">
+    <div className="rise mt-5 overflow-hidden rounded-2xl border border-line bg-surface">
       <button className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
         <span className="flex items-center gap-3 text-sm font-semibold">
           <FileX size={17} className="text-muted" /> {t('skipped.title', { count: skipped.length })}

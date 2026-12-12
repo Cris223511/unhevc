@@ -248,6 +248,19 @@ export async function downloadItem(it: Item) {
   if (blob && it.out) downloadBlob(blob, it.out.name)
 }
 
+/**
+ * baja los videos convertidos uno tras otro. la pausa entre cada uno evita que el navegador tome las
+ * descargas seguidas como una ráfaga y descarte alguna. la primera vez Chrome pide permiso para descargar
+ * varios archivos desde la página.
+ */
+export async function downloadEach() {
+  const done = ws().items.filter((i) => i.status === 'done' && i.out)
+  for (const it of done) {
+    await downloadItem(it)
+    await new Promise((ok) => setTimeout(ok, 700))
+  }
+}
+
 /** por encima de este total los zip necesitan una extensión que muchos programas no leen, y se baja uno por uno */
 const ZIP_LIMIT = 3.8 * 1024 ** 3
 
@@ -256,13 +269,7 @@ export async function downloadAll(onProgress?: (fraction: number) => void) {
   if (!done.length) return
   if (done.length === 1) return downloadItem(done[0])
   const total = done.reduce((s, i) => s + i.out!.size, 0)
-  if (total > ZIP_LIMIT) {
-    for (const it of done) {
-      await downloadItem(it)
-      await new Promise((ok) => setTimeout(ok, 600))
-    }
-    return
-  }
+  if (total > ZIP_LIMIT) return downloadEach()
 
   // el zip se arma en el almacenamiento privado del sitio, que está en el disco, o en memoria si no hay otro remedio
   const dest = ws().dest

@@ -6,12 +6,11 @@ import './index.css'
 
 // la página aparece con un fundido cuando las tipografías están listas, pero si tardan demasiado se muestra igual
 const reveal = () => document.documentElement.classList.add('ready')
-const sample = 'Abre en Windows los videos de tu celular. áéíóúñ ¿?'
+const sample = 'Convierte videos HEVC a H.264. áéíóúñ ¿?'
 Promise.race([
   Promise.all([
-    document.fonts.load('800 1em "Schibsted Grotesk Variable"', sample),
-    document.fonts.load('400 1em "Figtree Variable"', sample),
-    document.fonts.load('600 1em "Figtree Variable"', sample),
+    document.fonts.load('400 1em "Instrument Sans Variable"', sample),
+    document.fonts.load('600 1em "Instrument Sans Variable"', sample),
   ]),
   new Promise((ok) => setTimeout(ok, 1800)),
 ]).then(reveal, reveal)
