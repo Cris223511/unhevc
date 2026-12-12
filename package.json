@@ -1,0 +1,57 @@
+{
+  "name": "unhevc",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Convierte los videos HEVC del celular a H.264 para que Windows los abra sin comprar códecs, con la misma resolución y sin subirlos a ningún servidor.",
+  "license": "MIT",
+  "author": "Cris223511 (https://github.com/Cris223511)",
+  "homepage": "https://unhevc.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cris223511/unhevc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Cris223511/unhevc/issues"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "predev": "node scripts/copiar-ffmpeg.mjs",
+    "prebuild": "node scripts/copiar-ffmpeg.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/core-mt": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@tanstack/react-virtual": "^3.14.34",
+    "fflate": "^0.8.4",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.91.0",
+    "mediabunny": "^1.66.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "meta": {
+    "title": "Unhevc | Abre en Windows los videos HEVC del celular",
+    "description": "Convierte videos HEVC a H.264 para que Windows los abra sin comprar códecs. Misma resolución, en tu navegador y sin subir los archivos a ningún servidor."
+  },
+  "nav": {
+    "convert": "Convertir",
+    "about": "Cómo funciona",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "theme": "Cambiar tema",
+    "language": "Idioma",
+    "repo": "Código fuente en GitHub",
+    "menu": "Menú"
+  },
+  "hero": {
+    "badge": "HEVC a H.264 en el navegador",
+    "titleA": "Abre en Windows los videos",
+    "titleB": "de tu celular",
+    "subtitle": "Unhevc convierte los videos grabados en HEVC al formato H.264, que Windows reproduce sin comprar extensiones. Conserva la resolución, los cuadros por segundo y el sonido, y los archivos no salen de tu equipo.",
+    "pickFiles": "Elegir videos",
+    "pickFolder": "Elegir carpeta",
+    "dropHint": "También puedes arrastrarlos a cualquier parte de la página, sueltos o en carpetas.",
+    "formats": "MP4, MOV, MKV, AVI, WMV, WebM, TS y más",
+    "points": ["Misma resolución y fluidez", "El sonido se copia sin cambios", "Sin límite de archivos ni de peso"],
+    "mockError": "Necesitas un códec nuevo para reproducir este video",
+    "mockOk": "Se reproduce en Windows"
+  },
+  "drop": {
+    "title": "Suelta tus videos",
+    "text": "Archivos sueltos o carpetas completas. Lo que no sea video se aparta."
+  },
+  "work": {
+    "videos_one": "{count} video",
+    "videos_other": "{count} videos",
+    "reading": "Leyendo {n}",
+    "toConvert": "{n} por convertir",
+    "compatible_one": "{n} ya compatible",
+    "compatible_other": "{n} ya compatibles",
+    "converted_one": "{n} convertido",
+    "converted_other": "{n} convertidos",
+    "failed": "{n} con error",
+    "addFiles": "Añadir videos",
+    "addFolder": "Añadir carpeta",
+    "clear": "Vaciar lista",
+    "settings": "Ajustes",
+    "convert_one": "Convertir 1 video",
+    "convert_other": "Convertir {count} videos",
+    "nothing": "No hay videos por convertir",
+    "cancel": "Cancelar",
+    "downloadOne": "Descargar",
+    "downloadAll": "Descargar todo (.zip)",
+    "downloadEach": "Descargar todos",
+    "zipping": "Preparando el zip, {pct}",
+    "folder": "Destino",
+    "folderNone": "Se elige al convertir",
+    "changeFolder": "Cambiar carpeta",
+    "browser": "Descargas del navegador",
+    "leaving": "Hay videos convirtiéndose. Si cierras la página se cancelan.",
+    "onlyCompatible": "Todos los videos de la lista ya se abren en Windows. No hace falta convertirlos.",
+    "filterAll": "Todos",
+    "filterPending": "Por convertir",
+    "filterDone": "Convertidos",
+    "filterCompatible": "Compatibles",
+    "filterErrors": "Con error",
+    "empty": "Ningún video coincide con este filtro."
+  },
+  "status": {
+    "probing": "Leyendo",
+    "ready": "Por convertir",
+    "compatible": "Ya compatible",
+    "working": "Convirtiendo",
+    "done": "Listo",
+    "error": "No se pudo",
+    "canceled": "Cancelado",
+    "queued": "En espera"
+  },
+  "row": {
+    "play": "Reproducir y comparar",
+    "download": "Descargar",
+    "remove": "Quitar de la lista",
+    "retry": "Reintentar",
+    "estimate": "unos {size}",
+    "took": "en {time}",
+    "remux": "Solo cambia el envase",
+    "compatibleTip": "Es un MP4 con H.264. Windows lo abre tal como está.",
+    "savedAs": "Guardado como {name}"
+  },
+  "notes": {
+    "remux": "La imagen ya era H.264 y se copió sin cambios. Solo cambió el envase, sin pérdida de calidad.",
+    "hdr": "El video era HDR y se convirtió a colores estándar, que es lo que Windows muestra bien en H.264.",
+    "downscaled": "H.264 no admite más de 4K en la mayoría de los equipos, así que el video se redujo a {size}.",
+    "audio": "El sonido estaba en un formato que Windows no reproduce y se convirtió a AAC.",
+    "fallback": "Se convirtió con el motor de respaldo (ffmpeg), que es más lento pero no depende de la tarjeta gráfica."
+  },
+  "errors": {
+    "notVideo": "El archivo tiene extensión de video, pero no contiene un video que se pueda leer.",
+    "noVideoTrack": "El archivo no contiene imagen, solo sonido.",
+    "damaged": "El archivo está dañado o incompleto. Suele pasar cuando la copia desde el celular se interrumpió.",
+    "tooBigForFallback": "Este video necesita el motor de respaldo, que admite archivos de hasta 2 GB.",
+    "permission": "El navegador retiró el permiso para escribir en la carpeta. Vuelve a elegirla.",
+    "diskFull": "No queda espacio libre en el disco de destino.",
+    "failed": "La conversión falló. Puedes reintentarla o probar con otro navegador."
+  },
+  "skipped": {
+    "title_one": "Se apartó {count} archivo que no es video",
+    "title_other": "Se apartaron {count} archivos que no son video",
+    "show": "Ver cuáles",
+    "hide": "Ocultar"
+  },
+  "loader": {
+    "converting": "Convirtiendo",
+    "finished": "Conversión terminada",
+    "canceled": "Conversión cancelada",
+    "progress": "{done} de {total}",
+    "speed": "Velocidad",
+    "speedValue": "{x}× tiempo real",
+    "remaining": "Tiempo restante",
+    "calculating": "Calculando",
+    "written": "Escrito",
+    "elapsed": "Duración",
+    "summary_one": "Se convirtió 1 video en {time}.",
+    "summary_other": "Se convirtieron {count} videos en {time}.",
+    "failedSummary_one": "1 video no se pudo convertir.",
+    "failedSummary_other": "{count} videos no se pudieron convertir.",
+    "savedFolder": "Los archivos están en la carpeta «{name}».",
+    "savedBrowser": "Los archivos están listos para descargar.",
+    "engineFast": "Tarjeta gráfica",
+    "engineFfmpeg": "Motor de respaldo",
+    "dismiss": "Cerrar resumen"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "close": "Cerrar",
+    "reset": "Restablecer",
+    "qualityTitle": "Calidad",
+    "quality": {
+      "same": { "name": "Igual al original", "text": "Usa los bits que H.264 necesita para verse como el original. Recomendado." },
+      "light": { "name": "Más liviano", "text": "Archivos un 25 % más pequeños. La diferencia se nota solo al detener la imagen." },
+      "max": { "name": "Máxima calidad", "text": "Un 35 % más de bits, para editar el video después o verlo en pantallas grandes." }
+    },
+    "saveTitle": "Dónde se guardan",
+    "save": {
+      "folder": { "name": "En una carpeta que elijas", "text": "Cada video se escribe en la carpeta en cuanto termina, con su mismo nombre. Ideal para lotes grandes." },
+      "download": { "name": "Descargar desde el navegador", "text": "Los videos quedan listos para bajarlos uno por uno o todos juntos en un zip." }
+    },
+    "folderUnsupported": "Este navegador no permite elegir una carpeta. Para guardar directo en una carpeta usa Chrome o Edge.",
+    "nameRule": "Si en el destino ya existe un archivo con el mismo nombre, el nuevo se guarda como «nombre_h264.mp4». Ningún archivo se reemplaza."
+  },
+  "preview": {
+    "title": "Comparar",
+    "original": "Original",
+    "converted": "Convertido",
+    "close": "Cerrar",
+    "noOriginal": "Este navegador no puede reproducir el original, que es justamente lo que pasa en Windows."
+  },
+  "footer": {
+    "blurb": "Convierte videos HEVC a H.264 en el navegador, con la misma resolución y sin subir los archivos a ningún servidor.",
+    "rights": "Código abierto con licencia MIT.",
+    "version": "Ver las novedades de esta versión",
+    "cols": [
+      { "title": "Unhevc", "links": ["Convertir", "Cómo funciona", "Por qué pasa", "Formatos", "Preguntas frecuentes"] },
+      { "title": "Legal", "links": ["Privacidad", "Términos", "Cookies", "Licencia"] },
+      { "title": "Proyecto", "links": ["Repositorio", "Reportar un problema", "Historial de cambios", "Versiones"] },
+      { "title": "Tecnología", "links": ["React", "Vite", "Mediabunny", "FFmpeg.wasm", "WebCodecs"] }
+    ]
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "back": "Volver al inicio"
+  },
+  "cookies": {
+    "bannerTitle": "Preferencias de almacenamiento",
+    "bannerText": "Unhevc no usa cookies de seguimiento. Puede recordar tus ajustes y sumar tus conversiones al contador global si lo permites.",
+    "customize": "Elegir qué se guarda",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "panelTitle": "Qué puede guardar Unhevc",
+    "decided": "Tu decisión ya está guardada. Puedes cambiarla aquí cuando quieras, y se aplica al instante.",
+    "undecided": "Todavía no elegiste. Mientras tanto solo se guarda lo necesario.",
+    "necessary": { "title": "Necesario", "text": "El idioma, el tema y esta misma decisión. Sin esto la página olvidaría tu elección en cada visita." },
+    "settings": { "title": "Ajustes", "text": "Recordar la calidad y el destino elegidos para la próxima visita." },
+    "counter": { "title": "Contador global", "text": "Al terminar una conversión se envía la cantidad de videos convertidos, y nada más, para la cifra de la página Cómo funciona." },
+    "acceptAll": "Permitir todo",
+    "rejectAll": "Solo lo necesario",
+    "savedNote": "Guardado"
+  },
+  "pages": {
+    "updated": "Última actualización: 12 de diciembre de 2026",
+    "toc": "En esta página",
+    "about": {
+      "title": "Así funciona *Unhevc*",
+      "lead": "Por qué Windows no abre los videos del celular, qué hace Unhevc con cada archivo y qué se conserva del original.",
+      "cta": "Convertir videos",
+      "why": {
+        "title": "Por qué Windows *no los abre*",
+        "paragraphs": [
+          "Un archivo de video es un envase, como .mp4 o .mov, que guarda dentro la imagen y el sonido. Cada uno va comprimido con un códec, que es el método que decide cómo se reducen los datos. La extensión del archivo no dice qué códec lleva dentro.",
+          "Los celulares graban la imagen con **HEVC**, también llamado H.265, porque ocupa la mitad que el formato anterior con la misma calidad. HEVC está protegido por patentes que cobran licencia, y Microsoft decidió no incluirlo gratis en Windows. Por eso aparece el aviso de que falta un códec y la tienda ofrece la extensión de pago.",
+          "El archivo no está dañado, cifrado ni bloqueado. Copiarlo por cable no lo cambia. Simplemente está comprimido con un códec que Windows no trae."
+        ],
+        "box": "Archivo .mp4",
+        "image": "Imagen",
+        "sound": "Sonido",
+        "before": "Antes",
+        "after": "Después",
+        "missing": "Falta el códec",
+        "plays": "Se reproduce"
+      },
+      "how": {
+        "title": "Uso *paso a paso*",
+        "steps": [
+          { "title": "Añade", "text": "Videos sueltos o carpetas enteras, sin límite de cantidad ni de peso." },
+          { "title": "Revisa", "text": "Cada video muestra su códec. Los que ya son H.264 se marcan y no se tocan." },
+          { "title": "Convierte", "text": "Elige una carpeta de destino y cada video se guarda ahí en cuanto termina." }
+        ]
+      },
+      "keeps": {
+        "title": "Qué se conserva y *qué cambia*",
+        "keepTitle": "Se conserva",
+        "keep": [
+          "La resolución, incluido el 4K.",
+          "Los cuadros por segundo, también en videos de 60.",
+          "La orientación de los videos grabados en vertical.",
+          "El sonido, que se copia bit por bit cuando ya es AAC o MP3.",
+          "La fecha de grabación guardada en el archivo.",
+          "El nombre del archivo, con la extensión .mp4."
+        ],
+        "changeTitle": "Cambia",
+        "change": [
+          "La imagen pasa de HEVC a H.264, que se reproduce en cualquier equipo.",
+          "El archivo suele pesar entre 1,5 y 2 veces más, porque H.264 comprime menos que HEVC.",
+          "Los videos HDR pasan a colores estándar, porque H.264 en Windows no muestra bien el HDR.",
+          "Los videos de más de 4K, como los de 8K, se reducen a 4K."
+        ]
+      },
+      "engines": {
+        "title": "Dos motores, *el mismo resultado*",
+        "fast": {
+          "name": "Tarjeta gráfica",
+          "text": "Usa WebCodecs para decodificar el HEVC y codificar el H.264 con el hardware del equipo. Un video de un minuto en 1080p suele tardar entre 10 y 20 segundos. El video se lee y se escribe por partes, así que su peso no importa."
+        },
+        "fallback": {
+          "name": "Respaldo",
+          "text": "Usa ffmpeg compilado a WebAssembly. Entra con los formatos que WebCodecs no lee, como AVI, WMV o MPG, y en los equipos sin decodificador de HEVC. Es varias veces más lento y admite archivos de hasta 2 GB."
+        }
+      },
+      "formats": {
+        "title": "Formatos *que acepta*",
+        "items": [
+          { "name": "MP4, MOV, 3GP", "text": "Los de celulares y cámaras. Con HEVC se convierten, con H.264 se dejan como están." },
+          { "name": "MKV y WebM", "text": "Si la imagen ya es H.264 solo se cambia el envase, sin pérdida." },
+          { "name": "TS y MTS", "text": "Grabaciones de televisión y de videocámaras." },
+          { "name": "AVI, WMV, FLV, MPG", "text": "Formatos antiguos, que pasan por el motor de respaldo." }
+        ]
+      },
+      "security": {
+        "title": "Tus videos *no salen del equipo*",
+        "items": [
+          { "title": "Sin servidores", "text": "La conversión ocurre en tu navegador. Ningún video, nombre ni miniatura se envía a internet." },
+          { "title": "Sin cuentas", "text": "No hay registro, ni correo, ni historial. Cerrar la pestaña borra la lista." },
+          { "title": "Originales intactos", "text": "Unhevc solo lee los originales y nunca escribe sobre ellos." },
+          { "title": "Contenido verificado", "text": "Cada archivo se identifica por sus primeros bytes, no por su extensión. Lo que no es video se aparta." }
+        ]
+      },
+      "stats": [
+        { "value": "0", "label": "videos convertidos con Unhevc", "live": true },
+        { "value": "24", "label": "extensiones de video reconocidas" },
+        { "value": "0", "label": "archivos enviados a un servidor" },
+        { "value": "2", "label": "motores de conversión" }
+      ],
+      "faq": {
+        "title": "Preguntas *frecuentes*",
+        "items": [
+          { "q": "¿Se pierde calidad?", "a": "Cualquier conversión entre códecs vuelve a comprimir la imagen, pero Unhevc le da a H.264 los bits que necesita para verse igual que el original. A simple vista no se distingue, y en la comparación de cada video se puede comprobar." },
+          { "q": "¿Por qué el archivo convertido pesa más?", "a": "Porque H.264 es un códec más antiguo que HEVC y necesita más datos para la misma calidad. Es el precio de que se abra en cualquier equipo sin instalar nada." },
+          { "q": "¿Hay un límite de videos o de peso?", "a": "No. Puedes añadir cientos de videos a la vez, y cada uno se lee y se escribe por partes, así que uno de varios gigas no llena la memoria. El único límite es el espacio libre del disco de destino." },
+          { "q": "¿Qué pasa si guardo en la misma carpeta de los originales?", "a": "Ningún archivo se reemplaza. Si ya existe uno con el mismo nombre, el convertido se guarda como «nombre_h264.mp4»." },
+          { "q": "¿Funciona en el celular?", "a": "Sí, en los navegadores móviles que tienen WebCodecs. Aun así, conviene usarlo en una computadora, que tiene más espacio y una tarjeta gráfica más potente." },
+          { "q": "¿Cómo evito que vuelva a pasar?", "a": "En el iPhone, en Ajustes, Cámara, Formatos, elige «Más compatible». En los Samsung, en los ajustes de la cámara, desactiva «Videos de alta eficiencia» dentro de las opciones de grabación avanzadas. Los demás celulares tienen una opción parecida." },
+          { "q": "¿Hay otra forma de abrirlos sin convertir?", "a": "Sí. Reproductores como VLC traen su propio decodificador de HEVC, y Microsoft vende la extensión de HEVC en su tienda. Convertir sirve cuando el video tiene que abrirse en cualquier equipo, editarse o enviarse a otra persona." }
+        ]
+      }
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "sections": [
+        {
+          "h": "Principio general",
+          "p": [
+            "Unhevc funciona por completo en el navegador. Los videos **nunca se envían a un servidor**, y no hace falta registrarse ni dar datos personales para usar la herramienta.",
+            "Lo único que puede llegar a un servidor, y solo con permiso, es la cantidad de videos convertidos, que alimenta el contador global."
+          ]
+        },
+        {
+          "h": "Videos",
+          "p": [
+            "Los videos se leen y se convierten en el equipo del usuario, con su procesador y su tarjeta gráfica. Unhevc no recibe copias, no los analiza de forma remota y no los comparte con nadie.",
+            "Las miniaturas, los nombres y las propiedades de los archivos también se quedan en el equipo."
+          ]
+        },
+        {
+          "h": "Almacenamiento en el navegador",
+          "p": [
+            "Unhevc guarda en el navegador lo siguiente.",
+            {
+              "ul": [
+                "siempre, el idioma, el tema y la decisión sobre el almacenamiento, en el almacenamiento local.",
+                "solo con permiso, los ajustes de calidad y de destino, en el almacenamiento local.",
+                "cuando se elige descargar desde el navegador, los videos convertidos de la visita en curso, en el almacenamiento privado del sitio (OPFS)."
+              ]
+            },
+            "Los videos guardados en el almacenamiento privado se borran al vaciar la lista y al volver a abrir la página. Nada de esto sale del equipo."
+          ]
+        },
+        {
+          "h": "Contador global",
+          "p": [
+            "Si la persona lo permite, al terminar una conversión el navegador envía **un único número**, la cantidad de videos convertidos. El servidor guarda solo el total acumulado.",
+            "Para evitar abusos se limita la cantidad de envíos por minuto desde una misma dirección. La dirección IP se convierte en una huella abreviada que se elimina al cabo de un minuto. El total se almacena en Upstash, un servicio de base de datos que se usa a través de Vercel."
+          ]
+        },
+        {
+          "h": "Datos personales",
+          "p": [
+            "No existen cuentas, cookies de seguimiento, analítica ni publicidad. Unhevc no recopila nombres, correos ni ningún dato que identifique a una persona."
+          ]
+        },
+        {
+          "h": "Alojamiento",
+          "p": [
+            "El sitio está alojado en **Vercel**, que puede registrar datos técnicos de cada visita, como la dirección IP, la fecha y el navegador, según su propia política de privacidad. Esos registros no incluyen los videos.",
+            "El sitio no carga scripts, tipografías ni recursos de terceros. Todo se sirve desde el propio dominio, incluido ffmpeg."
+          ]
+        },
+        {
+          "h": "Cómo borrar lo guardado",
+          "p": [
+            {
+              "ol": [
+                "retirando los permisos en la página de cookies, que elimina al instante los datos asociados.",
+                "pulsando «Vaciar lista», que borra los videos del almacenamiento privado.",
+                "borrando los datos del sitio desde la configuración del navegador.",
+                "usando una ventana privada, que no conserva nada al cerrarse."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Cambios en esta política",
+          "p": [
+            "La fecha de la última actualización figura al inicio de la página. Los cambios anteriores pueden consultarse en el historial del repositorio."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Términos y condiciones",
+      "sections": [
+        {
+          "h": "Aceptación",
+          "p": [
+            "Usar Unhevc implica aceptar estos términos, junto con la **política de privacidad** y la **política de cookies**. Quien no esté de acuerdo debe abstenerse de usar la herramienta."
+          ]
+        },
+        {
+          "h": "Descripción del servicio",
+          "p": [
+            "Unhevc es una herramienta **gratuita y de código abierto** que convierte videos al formato H.264 dentro de un MP4, directamente en el navegador. No requiere cuenta ni incluye funciones de pago.",
+            {
+              "ul": [
+                "lee videos en MP4, MOV, MKV, WebM, TS, AVI, WMV, FLV, MPG y otros formatos.",
+                "convierte la imagen a H.264 y deja como está la que ya lo es.",
+                "guarda los resultados en una carpeta elegida o los deja listos para descargar."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Requisitos",
+          "p": [
+            "Se necesita un navegador actualizado con JavaScript, WebAssembly y WebCodecs. La conversión rápida de HEVC depende de que la tarjeta gráfica del equipo pueda decodificarlo. Sin ella, se usa el motor de respaldo, que es más lento.",
+            "Guardar directo en una carpeta solo es posible en los navegadores que lo permiten, como Chrome y Edge. Se necesita espacio libre suficiente para los resultados."
+          ]
+        },
+        {
+          "h": "Uso permitido",
+          "p": [
+            "La herramienta debe usarse solo con videos sobre los que se tenga **derecho de uso**. Se permite el uso personal, educativo, profesional y comercial.",
+            "Queda prohibido procesar contenido ilícito, intentar alterar el funcionamiento del servicio y enviar solicitudes automatizadas al contador global."
+          ]
+        },
+        {
+          "h": "Archivos del usuario",
+          "p": [
+            "Los videos siguen siendo de su titular. Unhevc **nunca modifica los originales** y nunca reemplaza un archivo existente al guardar un resultado.",
+            "Conviene conservar los originales hasta comprobar los convertidos, porque cualquier conversión entre códecs vuelve a comprimir la imagen."
+          ]
+        },
+        {
+          "h": "Resultados",
+          "p": [
+            "Unhevc procura que el resultado se vea igual que el original, pero no garantiza un resultado idéntico. El peso final suele ser mayor que el del original, los videos HDR pasan a colores estándar y los de más de 4K se reducen a 4K."
+          ]
+        },
+        {
+          "h": "Garantía y responsabilidad",
+          "p": [
+            "El servicio se ofrece **tal cual**, sin garantías de ningún tipo, según la licencia MIT del proyecto. Sus autores no responden por pérdidas de datos, interrupciones ni resultados inesperados derivados de su uso."
+          ]
+        },
+        {
+          "h": "Software de terceros",
+          "p": [
+            "Unhevc usa bibliotecas de código abierto con sus propias licencias, entre ellas Mediabunny (MPL 2.0) y ffmpeg.wasm, cuyo núcleo incluye componentes con licencia GPL. Sus textos completos están disponibles en sus repositorios."
+          ]
+        },
+        {
+          "h": "Cambios en los términos",
+          "p": [
+            "Estos términos pueden actualizarse. La fecha de la última versión figura al inicio de la página y el historial completo está en el repositorio."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "sections": [
+        {
+          "h": "Qué se guarda",
+          "p": [
+            "Unhevc **no instala cookies de seguimiento ni de publicidad**. Usa el almacenamiento local del navegador para recordar algunas preferencias, y el almacenamiento privado del sitio para los videos convertidos cuando se descargan desde el navegador."
+          ]
+        },
+        {
+          "h": "Categorías",
+          "p": [
+            {
+              "ul": [
+                "**necesario**. El idioma, el tema y la decisión sobre este aviso. Siempre activo.",
+                "**ajustes**. La calidad y el destino elegidos. Solo con permiso.",
+                "**contador global**. El envío de la cantidad de videos convertidos. Solo con permiso."
+              ]
+            },
+            "Rechazar las opciones adicionales no reduce ninguna función de conversión."
+          ]
+        },
+        {
+          "h": "Cómo cambiar la decisión",
+          "p": [
+            "Desde el panel de esta misma página, en cualquier momento. Cada cambio se aplica al instante y, si se retira un permiso, se borra lo que estaba guardado por él."
+          ]
+        }
+      ]
+    }
+  }
+}

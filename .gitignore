@@ -1,0 +1,28 @@
+# dependencias y resultados del build
+node_modules
+dist
+dist-ssr
+*.local
+.vercel
+*.tsbuildinfo
+
+# variables de entorno, nunca al repositorio
+.env
+.env.*
+!.env.example
+
+# registros cuando algo falla
+*.log
+
+# videos de prueba, pesan cientos de megas y algunos son personales
+/pruebas
+
+# basura que dejan el sistema y los editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode
+.idea
+
+# núcleo de ffmpeg que se copia desde node_modules antes de dev y de build
+/public/ffmpeg

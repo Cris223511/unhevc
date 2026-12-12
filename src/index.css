@@ -1,0 +1,416 @@
+@import '@fontsource-variable/schibsted-grotesk/index.css';
+@import '@fontsource-variable/figtree/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+@import 'lenis/dist/lenis.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* el verde sale del logo. el tema oscuro es el de partida porque la herramienta se usa sobre todo con video */
+:root,
+[data-theme='dark'] {
+  --bg: #0a0f0d;
+  --surface: #111814;
+  --sunken: #0c1210;
+  --raised: #17211c;
+  --ink: #e9f1ec;
+  --muted: #8d9f96;
+  --line: #1f2b25;
+  --brand: #2ed49a;
+  --brand-strong: #19b47a;
+  --brand-ink: #03241a;
+  --brand-soft: #10291f;
+  --lime: #b9f25e;
+  --good: #46d49b;
+  --good-soft: #0f2a20;
+  --warn: #f3c24f;
+  --warn-soft: #2e2510;
+  --bad: #ff7d88;
+  --bad-soft: #36171b;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --sunken: #e9efeb;
+  --raised: #ffffff;
+  --ink: #0c1712;
+  --muted: #586a61;
+  --line: #d9e3dd;
+  --brand: #0b9566;
+  --brand-strong: #087a53;
+  --brand-ink: #ffffff;
+  --brand-soft: #e1f4ea;
+  --lime: #5b9a0c;
+  --good: #0b8a5a;
+  --good-soft: #dcf3e7;
+  --warn: #9a6400;
+  --warn-soft: #fbefd2;
+  --bad: #c62c40;
+  --bad-soft: #fde3e6;
+  --shadow: 20 40 30;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-lime: var(--lime);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-display: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --shadow-card: 0 1px 2px rgb(var(--shadow) / 0.08), 0 10px 30px -14px rgb(var(--shadow) / 0.35);
+  --shadow-lift: 0 2px 6px rgb(var(--shadow) / 0.1), 0 18px 44px -16px color-mix(in oklab, var(--brand) 55%, transparent);
+  --default-transition-duration: 300ms;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 30%, transparent);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  /* el botón principal lleva el degradado del logo, de esmeralda a lima, con el texto oscuro para que se lea bien */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 font-semibold shadow-lift transition-all duration-300;
+    color: #03241a;
+    background-image: linear-gradient(120deg, #19b47a 0%, #2ed49a 50%, #9fe86a 100%);
+    background-size: 160% 160%;
+    background-position: 0% 50%;
+  }
+  .btn-primary:hover {
+    background-position: 100% 50%;
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.99);
+  }
+  .btn-primary:disabled {
+    @apply cursor-not-allowed opacity-50;
+    transform: none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-ink transition-colors duration-300;
+  }
+  .btn-ghost:hover {
+    @apply bg-sunken;
+  }
+  .btn-ghost:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  /* etiqueta de códec en letra monoespaciada, como se ve en las propiedades técnicas de un archivo */
+  .codec {
+    @apply inline-flex items-center rounded-md border px-1.5 py-px font-mono text-[0.7rem] font-semibold tracking-tight;
+  }
+}
+
+/* ---- animaciones ---- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 0.6s ease-out backwards;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* brillo que recorre las barras de progreso mientras avanzan */
+@keyframes sheen {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.sheen {
+  background-image: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: sheen 1.6s linear infinite;
+}
+
+/* línea que barre la miniatura del video que se está convirtiendo, como un escáner */
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+.scan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--brand) 0%, transparent) 40%, color-mix(in oklab, var(--brand) 45%, transparent) 50%, transparent 52%);
+  animation: scan 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* el códec original se tacha y da paso a H.264 */
+@keyframes swap-out {
+  0%,
+  35% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50%,
+  85% {
+    opacity: 0;
+    transform: translateY(-0.6em);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes swap-in {
+  0%,
+  35% {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  50%,
+  85% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+.swap-out {
+  animation: swap-out 4.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.swap-in {
+  animation: swap-in 4.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.float {
+  animation: float 4.5s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.9s ease-out infinite;
+}
+
+@keyframes travel {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+.travel {
+  animation: travel 2.6s ease-in-out infinite;
+}
+
+/* las animaciones decorativas se detienen cuando su bloque sale de pantalla */
+.live,
+.live *,
+.live *::before,
+.live *::after {
+  animation-play-state: var(--play, running);
+}
+
+/* con movimiento reducido las entradas se mantienen y solo se cortan las repeticiones */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.spin):not(.sheen),
+  *:not(.spin):not(.sheen)::before,
+  *:not(.spin):not(.sheen)::after {
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* las barras de desplazamiento son finas y verdes */
+@supports selector(::-webkit-scrollbar) {
+  html::-webkit-scrollbar,
+  .soft-scroll::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  html::-webkit-scrollbar-track,
+  .soft-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  html::-webkit-scrollbar-thumb,
+  .soft-scroll::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--brand) 35%, transparent);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  html::-webkit-scrollbar-thumb:hover,
+  .soft-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--brand) 70%, transparent);
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .soft-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--brand) 50%, transparent) transparent;
+  }
+}
+
+/* todo lo que se toca cambia con suavidad, sin saltos de color ni de sombra */
+*,
+*::before,
+*::after {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[class*='hover:'],
+[class*='group-hover:'] {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke, opacity, transform;
+}
+
+/* al cambiar de tema los colores se funden en lugar de cambiar de golpe */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition-property: background-color, color, border-color, fill, stroke, box-shadow, opacity, transform !important;
+  transition-duration: 0.45s !important;
+}
+
+/* nada se ve hasta que cargan las tipografías, así el texto no cambia de letra de golpe */
+#root {
+  opacity: 0;
+}
+html.ready #root {
+  opacity: 1;
+  transition: opacity 0.25s ease-out;
+}
+html:not(.ready) .rise,
+html:not(.ready) .fade-in {
+  animation-play-state: paused;
+}
+
+/* las imágenes de la página no se arrastran, así no se confunden con archivos que se sueltan */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* velo de los diálogos, donde el desenfoque y el tinte se animan por separado */
+.veil {
+  background-color: rgb(0 0 0 / 0);
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, -webkit-backdrop-filter;
+  transition-duration: 450ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.veil.on {
+  background-color: rgb(4 10 8 / 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* trama de puntos muy tenue para el fondo de la portada */
+.dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 9%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
