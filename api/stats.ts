@@ -9,6 +9,10 @@ const MAX_WRITES_PER_MINUTE = 20
 
 type Command = (string | number)[]
 
+// lo único que la función usa de Node son las variables de entorno. se declara aquí para no depender de
+// paquetes de tipos, que el compilador de funciones de Vercel no encuentra
+declare const process: { env: Record<string, string | undefined> }
+
 /** ejecuta varios comandos de Redis en una sola llamada a la API REST de Upstash */
 async function redis(commands: Command[]): Promise<unknown[]> {
   const url = process.env.KV_REST_API_URL

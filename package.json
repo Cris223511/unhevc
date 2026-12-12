@@ -23,7 +23,7 @@
     "prebuild": "node scripts/copiar-ffmpeg.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "dependencies": {
     "@ffmpeg/core": "^0.12.10",
