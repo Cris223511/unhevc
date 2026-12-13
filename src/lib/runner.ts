@@ -301,9 +301,13 @@ export async function downloadAll(onProgress?: (fraction: number) => void) {
   }
   zip.end()
   await chain
-  const stamp = new Date().toISOString().slice(0, 10)
+  // fecha y hora locales hasta el segundo, para que dos descargas del mismo día no salgan con el mismo nombre.
+  // Windows no acepta dos puntos en un nombre de archivo, por eso la hora va separada con guiones
+  const d = new Date()
+  const two = (n: number) => String(n).padStart(2, '0')
+  const stamp = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}_${two(d.getHours())}-${two(d.getMinutes())}-${two(d.getSeconds())}`
   if (writable && zipHandle) {
     await writable.close()
-    downloadBlob(await zipHandle.getFile(), `unhevc-${stamp}.zip`)
-  } else downloadBlob(new Blob(chunks as BlobPart[], { type: 'application/zip' }), `unhevc-${stamp}.zip`)
+    downloadBlob(await zipHandle.getFile(), `unhevc_${stamp}.zip`)
+  } else downloadBlob(new Blob(chunks as BlobPart[], { type: 'application/zip' }), `unhevc_${stamp}.zip`)
 }
