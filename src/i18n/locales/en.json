@@ -297,7 +297,7 @@
       "stats": [
         { "value": "0", "label": "videos converted with Unhevc", "live": true },
         { "value": "24", "label": "video extensions recognized" },
-        { "value": "0", "label": "files sent to a server" },
+        { "value": "1:1", "label": "same resolution, frame rate and audio as the original" },
         { "value": "2", "label": "conversion engines" }
       ],
       "faq": {
