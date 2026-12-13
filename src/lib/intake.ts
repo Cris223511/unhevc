@@ -84,11 +84,28 @@ export function incomingFromInput(list: FileList): Incoming[] {
   })
 }
 
+const byName = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
+
+/**
+ * el navegador no entrega los archivos en el orden en que se ven en la carpeta (Windows suele poner primero
+ * el último que se tocó), así que cada tanda se acomoda del video más antiguo al más reciente según su fecha
+ * de modificación. si dos comparten fecha manda el nombre, comparando los números como números para que
+ * VID_2 quede antes que VID_10.
+ */
+export function oldestFirst(incoming: Incoming[]): Incoming[] {
+  return incoming.slice().sort(
+    (a, b) =>
+      a.file.lastModified - b.file.lastModified ||
+      byName.compare(a.folder, b.folder) ||
+      byName.compare(a.file.name, b.file.name),
+  )
+}
+
 /** separa los videos de todo lo demás leyendo unos pocos kilobytes de cada archivo, varios a la vez */
 export async function sortIncoming(incoming: Incoming[]): Promise<{ videos: Incoming[]; skipped: Skipped[] }> {
   const videos: Incoming[] = []
   const skipped: Skipped[] = []
-  const queue = incoming.filter((i) => !JUNK.test(i.file.name))
+  const queue = oldestFirst(incoming.filter((i) => !JUNK.test(i.file.name)))
   let next = 0
   const verdicts: boolean[] = new Array(queue.length)
   async function lane() {
@@ -99,7 +116,7 @@ export async function sortIncoming(incoming: Incoming[]): Promise<{ videos: Inco
     }
   }
   await Promise.all(Array.from({ length: 8 }, lane))
-  // el orden de llegada se respeta en las dos listas
+  // las dos listas conservan ese orden, que es también el de la conversión y el de las descargas
   queue.forEach((inc, i) => {
     if (verdicts[i]) videos.push(inc)
     else skipped.push({ name: inc.file.name, folder: inc.folder, size: inc.file.size })
